@@ -1,0 +1,7 @@
+{{/* True when a link should open in a new tab: a full http(s) address outside
+  slothmud.net. Blowfish opens every full address in a new tab, but www, eq,
+  maps and the forum are one site to players, so those count as internal. */}}
+{{- $u := urls.Parse . -}}
+{{- $external := in (slice "http" "https") $u.Scheme -}}
+{{- $ours := or (eq $u.Host "slothmud.net") (strings.HasSuffix $u.Host ".slothmud.net") -}}
+{{- return (and $external (not $ours)) -}}
